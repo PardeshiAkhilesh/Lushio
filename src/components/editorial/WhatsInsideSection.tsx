@@ -66,24 +66,24 @@ export default function WhatsInsideSection() {
           </div>
         </div>
 
-        {/* Right Column: 3 Generous Horizontal Rows, No Uniform 4-Grid (7 cols) */}
-        <div className="lg:col-span-7 space-y-6">
+        {/* Right Column: 1-col on phones, 2-col on tablets, stacked rows on desktop (7 cols) */}
+        <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-6">
           {ingredients.map((item, idx) => (
             <FadeInRise key={idx} delay={idx * 0.1}>
-              <div className="bg-[#FFF4F1] rounded-[32px] p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 shadow-sm hover:shadow-md transition-shadow duration-300">
+              <div className="bg-[#FFF4F1] rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 md:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-6 shadow-sm hover:shadow-md transition-shadow duration-300 h-full">
                 {/* Visual Thumbnail */}
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white flex items-center justify-center flex-shrink-0 p-3 shadow-inner">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-2xl bg-white flex items-center justify-center flex-shrink-0 p-2.5 sm:p-3 shadow-inner">
                   <Image
                     src={item.image}
                     alt={item.title}
                     width={80}
                     height={80}
-                    className="max-h-20 max-w-20 object-contain filter drop-shadow-sm"
+                    className="max-h-16 max-w-16 sm:max-h-20 sm:max-w-20 object-contain filter drop-shadow-sm"
                   />
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 space-y-2 text-center sm:text-left">
+                <div className="flex-1 space-y-1.5 sm:space-y-2 text-center sm:text-left">
                   <div className="flex items-center justify-center sm:justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-[#07492A] text-white">
                       {item.tag}
@@ -93,15 +93,15 @@ export default function WhatsInsideSection() {
                     </span>
                   </div>
 
-                  <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#07492A]">
+                  <h3 className="font-display text-lg sm:text-xl md:text-2xl font-extrabold text-[#07492A] leading-snug">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs text-[#07492A]/60 font-semibold uppercase tracking-wider">
+                  <p className="text-[11px] sm:text-xs text-[#07492A]/60 font-semibold uppercase tracking-wider">
                     {item.source}
                   </p>
 
-                  <p className="text-xs sm:text-sm text-[#07492A]/80 font-normal leading-relaxed pt-1">
+                  <p className="text-xs sm:text-sm text-[#07492A]/80 font-normal leading-relaxed pt-0.5 sm:pt-1">
                     {item.description}
                   </p>
                 </div>
