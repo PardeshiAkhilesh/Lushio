@@ -8,19 +8,21 @@
   --font-outfit: "Outfit", sans-serif;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #FFF4F1;
-}
-::-webkit-scrollbar-thumb {
-  background: #0B4A3A;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #27B573;
+/* Custom Scrollbar: Only for desktop pointer devices; mobile touch devices use native overlay scrollbar */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FFF4F1;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0B4A3A;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #27B573;
+  }
 }
 
 /* Lenis smooth scrolling recommendations */

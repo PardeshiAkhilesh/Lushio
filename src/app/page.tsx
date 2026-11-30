@@ -90,7 +90,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#FFF4F1] overflow-x-hidden selection:bg-[#D2E023] selection:text-[#07492A] pt-24 sm:pt-28 md:pt-32">
+    <main className="relative min-h-screen bg-[#FFF4F1] overflow-x-hidden selection:bg-[#D2E023] selection:text-[#07492A] pt-16 sm:pt-20 md:pt-28 lg:pt-32">
       {/* 1. Skippable Logo Reveal Intro */}
       {showLogoReveal && (
         <LogoReveal onComplete={() => setShowLogoReveal(false)} />
