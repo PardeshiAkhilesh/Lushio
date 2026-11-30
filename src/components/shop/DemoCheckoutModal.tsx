@@ -55,7 +55,7 @@ export default function DemoCheckoutModal() {
         className="fixed inset-0 bg-black/60 backdrop-blur-md transition-opacity"
       />
 
-      <div className="relative w-full max-w-2xl bg-white rounded-[32px] shadow-2xl overflow-hidden border border-[#07492A]/10 z-10">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-[24px] sm:rounded-[32px] shadow-2xl border border-[#07492A]/10 z-10">
         {/* Top Disclaimer Header */}
         <div className="bg-[#D2E023] px-6 py-2.5 flex items-center justify-between text-[#07492A]">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
@@ -108,7 +108,7 @@ export default function DemoCheckoutModal() {
                   placeholder="Full Name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-sm outline-none focus:border-[#27B573]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-base sm:text-sm outline-none focus:border-[#27B573]"
                 />
                 <input
                   type="email"
@@ -116,7 +116,7 @@ export default function DemoCheckoutModal() {
                   placeholder="Email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-sm outline-none focus:border-[#27B573]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-base sm:text-sm outline-none focus:border-[#27B573]"
                 />
                 <input
                   type="text"
@@ -124,7 +124,7 @@ export default function DemoCheckoutModal() {
                   placeholder="Street Address"
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                  className="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-sm outline-none focus:border-[#27B573]"
+                  className="w-full sm:col-span-2 px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-base sm:text-sm outline-none focus:border-[#27B573]"
                 />
                 <input
                   type="text"
@@ -132,7 +132,7 @@ export default function DemoCheckoutModal() {
                   placeholder="City"
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-sm outline-none focus:border-[#27B573]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-base sm:text-sm outline-none focus:border-[#27B573]"
                 />
                 <input
                   type="text"
@@ -140,7 +140,7 @@ export default function DemoCheckoutModal() {
                   placeholder="PIN Code"
                   value={formData.pincode}
                   onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-sm outline-none focus:border-[#27B573]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[#07492A]/15 text-base sm:text-sm outline-none focus:border-[#27B573]"
                 />
               </div>
             </div>
