@@ -19,6 +19,7 @@ export default function ProductCatalog({
   onSelectUniverse,
 }: ProductCatalogProps) {
   const carouselRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
   const categories: (ProductCategory | "All")[] = [
     "All",
     "Sprays",
@@ -34,7 +35,8 @@ export default function ProductCatalog({
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (carouselRef.current) {
-      const offset = direction === "left" ? -420 : 420;
+      const cardWidth = window.innerWidth < 640 ? window.innerWidth * 0.85 : 392;
+      const offset = direction === "left" ? -cardWidth : cardWidth;
       carouselRef.current.scrollBy({ left: offset, behavior: "smooth" });
     }
   };
@@ -44,10 +46,17 @@ export default function ProductCatalog({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const handleSelectTab = (cat: ProductCategory | "All", e: React.MouseEvent<HTMLButtonElement>) => {
+    onSelectCategory(cat);
+    if (e.currentTarget) {
+      e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  };
+
   return (
-    <section id="shop-catalog" className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative select-none">
+    <section id="shop-catalog" className="w-full py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative select-none">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 relative">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12 relative">
         <div>
           <div className="flex items-center gap-2 mb-2">
             <RadiatingBurst className="w-6 h-6 text-[#27B573]" />
@@ -59,29 +68,29 @@ export default function ProductCatalog({
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#07492A]">
             Elevated formulas for <LimeUnderline>indoor care</LimeUnderline>.
           </h2>
-          <p className="text-[#07492A]/70 text-sm sm:text-base max-w-xl mt-2 font-normal">
-            Click any formula to launch its full-viewport universe with active 3D ingredients and spatial ambient color.
+          <p className="text-[#07492A]/70 text-xs sm:text-base max-w-xl mt-2 font-normal">
+            Tap or click any formula to launch its full-viewport universe with active 3D ingredients and spatial ambient color.
           </p>
         </div>
 
-        {/* Directional swoop arrow & Controls */}
-        <div className="flex items-center gap-4 self-end">
+        {/* Directional swoop arrow & Controls placed close to the cards */}
+        <div className="flex items-center justify-between sm:justify-end gap-4 w-full md:w-auto">
           <div className="hidden lg:block relative -bottom-2 -left-4">
             <DirectionalSwoopArrow className="w-16 h-16 text-[#D2E023]" />
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-auto">
             <button
               onClick={() => scrollCarousel("left")}
               aria-label="Scroll left"
-              className="w-11 h-11 rounded-full bg-white border border-[#07492A]/10 flex items-center justify-center text-[#07492A] hover:bg-[#07492A] hover:text-white transition-all shadow-sm active:scale-95"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#07492A]/10 flex items-center justify-center text-[#07492A] hover:bg-[#07492A] hover:text-white transition-all shadow-sm active:scale-95"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => scrollCarousel("right")}
               aria-label="Scroll right"
-              className="w-11 h-11 rounded-full bg-white border border-[#07492A]/10 flex items-center justify-center text-[#07492A] hover:bg-[#07492A] hover:text-white transition-all shadow-sm active:scale-95"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-[#07492A]/10 flex items-center justify-center text-[#07492A] hover:bg-[#07492A] hover:text-white transition-all shadow-sm active:scale-95"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -89,15 +98,20 @@ export default function ProductCatalog({
         </div>
       </div>
 
-      {/* Category Pills */}
-      <div className="mb-14 inline-flex items-center p-1.5 rounded-full bg-white border border-[#07492A]/10 shadow-sm max-w-full overflow-x-auto no-scrollbar">
+      {/* Category Pills: Horizontal swipeable with snap & active tab centered */}
+      <div
+        ref={tabsRef}
+        data-lenis-prevent
+        className="mb-10 sm:mb-14 flex items-center p-1.5 rounded-full bg-white border border-[#07492A]/10 shadow-sm max-w-full overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth touch-pan-x"
+        style={{ scrollbarWidth: "none" }}
+      >
         {categories.map((cat) => {
           const isActive = activeCategory === cat;
           return (
             <button
               key={cat}
-              onClick={() => onSelectCategory(cat)}
-              className={`relative px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 whitespace-nowrap select-none ${
+              onClick={(e) => handleSelectTab(cat, e)}
+              className={`relative px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 whitespace-nowrap select-none snap-center flex-shrink-0 ${
                 isActive
                   ? "bg-[#D2E023] text-[#07492A] shadow-md font-bold"
                   : "text-[#07492A]/70 hover:text-[#07492A] hover:bg-[#FFF4F1]/60"
@@ -109,10 +123,11 @@ export default function ProductCatalog({
         })}
       </div>
 
-      {/* Large Cards with NO borders, product cutouts overlapping the card edge */}
+      {/* Large Cards with NO borders, 82-85% phone width for natural edge peek */}
       <div
         ref={carouselRef}
-        className="flex gap-8 overflow-x-auto pt-16 pb-8 snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing"
+        data-lenis-prevent
+        className="flex gap-5 sm:gap-8 overflow-x-auto pt-14 sm:pt-16 pb-8 snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing touch-pan-x"
         style={{ scrollbarWidth: "none" }}
       >
         {filteredProducts.map((product) => {
@@ -121,7 +136,7 @@ export default function ProductCatalog({
             <div
               key={product.id}
               onClick={() => handleCardClick(product)}
-              className="flex-shrink-0 w-[300px] sm:w-[360px] bg-white rounded-[32px] p-7 shadow-elevated hover:shadow-floating transition-all duration-500 flex flex-col justify-between group cursor-pointer snap-start relative border-0"
+              className="flex-shrink-0 w-[82vw] max-w-[340px] sm:w-[360px] bg-white rounded-[32px] p-6 sm:p-7 shadow-elevated hover:shadow-floating transition-all duration-500 flex flex-col justify-between group cursor-pointer snap-start relative border-0"
             >
               {/* Product cutout overlapping top edge */}
               <div className="relative w-full h-64 -mt-20 flex items-center justify-center pointer-events-none">
