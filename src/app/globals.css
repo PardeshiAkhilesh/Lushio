@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-bricolage: "Bricolage Grotesque", -apple-system, sans-serif;
+  --font-fraunces: "Fraunces", serif;
+  --font-outfit: "Outfit", sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF4F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #0B4A3A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #27B573;
+}
+
+/* Lenis smooth scrolling recommendations */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom cursor: Keep native system cursor visible everywhere, allow smooth trailing follower */
+.trailing-follower {
+  pointer-events: none;
+  mix-blend-mode: normal;
+  will-change: transform, width, height, border-radius;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              height 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              background-color 0.25s ease,
+              border-radius 0.25s ease,
+              opacity 0.2s ease;
+}
+
+/* Mobile swipe safety: keep vertical scrolling natural */
+.touch-pan-y {
+  touch-action: pan-y;
+}
+
+/* Elliptical bowl transitions matching reference video (00:18) */
+.clip-elliptical-bowl {
+  border-top-left-radius: 50% 70px;
+  border-top-right-radius: 50% 70px;
+}
+
+@media (min-width: 768px) {
+  .clip-elliptical-bowl {
+    border-top-left-radius: 50% 120px;
+    border-top-right-radius: 50% 120px;
+  }
+}
+
+.clip-curved-top {
+  clip-path: ellipse(125% 100% at 50% 100%);
+}
+
+/* Glassmorphism helpers */
+.glass-header {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(7, 73, 42, 0.08);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Smooth SVG stroke drawing */
+.path-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.path-drawn {
+  stroke-dashoffset: 0 !important;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .path-draw {
+    stroke-dashoffset: 0 !important;
+  }
+}

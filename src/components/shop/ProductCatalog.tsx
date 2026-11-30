@@ -1,0 +1,184 @@
+"use client";
+
+import React, { useState, useRef } from "react";
+import Image from "next/image";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { PRODUCT_UNIVERSES } from "@/config/products";
+import { ProductCategory, ProductUniverse } from "@/types/product";
+import { LimeUnderline, SquiggleAccent, DirectionalSwoopArrow, RadiatingBurst } from "../motion/HandDrawnAccents";
+
+interface ProductCatalogProps {
+  activeCategory: ProductCategory | "All";
+  onSelectCategory: (category: ProductCategory | "All") => void;
+  onSelectUniverse: (index: number) => void;
+}
+
+export default function ProductCatalog({
+  activeCategory,
+  onSelectCategory,
+  onSelectUniverse,
+}: ProductCatalogProps) {
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const categories: (ProductCategory | "All")[] = [
+    "All",
+    "Sprays",
+    "Fertilisers",
+    "Soil and Compost",
+    "Care Kits",
+  ];
+
+  const filteredProducts =
+    activeCategory === "All"
+      ? PRODUCT_UNIVERSES
+      : PRODUCT_UNIVERSES.filter((p) => p.category === activeCategory);
+
+  const scrollCarousel = (direction: "left" | "right") => {
+    if (carouselRef.current) {
+      const offset = direction === "left" ? -420 : 420;
+      carouselRef.current.scrollBy({ left: offset, behavior: "smooth" });
+    }
+  };
+
+  const handleCardClick = (product: ProductUniverse) => {
+    onSelectUniverse(product.index);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <section id="shop-catalog" className="w-full py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative select-none">
+      {/* Section Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 relative">
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <RadiatingBurst className="w-6 h-6 text-[#27B573]" />
+            <span className="text-xs font-bold uppercase tracking-widest text-[#27B573]">
+              The Lineup
+            </span>
+            <SquiggleAccent className="w-6 h-6 text-[#27B573]" />
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#07492A]">
+            Elevated formulas for <LimeUnderline>indoor care</LimeUnderline>.
+          </h2>
+          <p className="text-[#07492A]/70 text-sm sm:text-base max-w-xl mt-2 font-normal">
+            Click any formula to launch its full-viewport universe with active 3D ingredients and spatial ambient color.
+          </p>
+        </div>
+
+        {/* Directional swoop arrow & Controls */}
+        <div className="flex items-center gap-4 self-end">
+          <div className="hidden lg:block relative -bottom-2 -left-4">
+            <DirectionalSwoopArrow className="w-16 h-16 text-[#D2E023]" />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => scrollCarousel("left")}
+              aria-label="Scroll left"
+              className="w-11 h-11 rounded-full bg-white border border-[#07492A]/10 flex items-center justify-center text-[#07492A] hover:bg-[#07492A] hover:text-white transition-all shadow-sm active:scale-95"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => scrollCarousel("right")}
+              aria-label="Scroll right"
+              className="w-11 h-11 rounded-full bg-white border border-[#07492A]/10 flex items-center justify-center text-[#07492A] hover:bg-[#07492A] hover:text-white transition-all shadow-sm active:scale-95"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Category Pills */}
+      <div className="mb-14 inline-flex items-center p-1.5 rounded-full bg-white border border-[#07492A]/10 shadow-sm max-w-full overflow-x-auto no-scrollbar">
+        {categories.map((cat) => {
+          const isActive = activeCategory === cat;
+          return (
+            <button
+              key={cat}
+              onClick={() => onSelectCategory(cat)}
+              className={`relative px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 whitespace-nowrap select-none ${
+                isActive
+                  ? "bg-[#D2E023] text-[#07492A] shadow-md font-bold"
+                  : "text-[#07492A]/70 hover:text-[#07492A] hover:bg-[#FFF4F1]/60"
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Large Cards with NO borders, product cutouts overlapping the card edge */}
+      <div
+        ref={carouselRef}
+        className="flex gap-8 overflow-x-auto pt-16 pb-8 snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing"
+        style={{ scrollbarWidth: "none" }}
+      >
+        {filteredProducts.map((product) => {
+          const defaultOpt = product.options[0];
+          return (
+            <div
+              key={product.id}
+              onClick={() => handleCardClick(product)}
+              className="flex-shrink-0 w-[300px] sm:w-[360px] bg-white rounded-[32px] p-7 shadow-elevated hover:shadow-floating transition-all duration-500 flex flex-col justify-between group cursor-pointer snap-start relative border-0"
+            >
+              {/* Product cutout overlapping top edge */}
+              <div className="relative w-full h-64 -mt-20 flex items-center justify-center pointer-events-none">
+                <div
+                  className="absolute w-48 h-48 rounded-full opacity-40 group-hover:scale-110 transition-transform duration-700 blur-sm"
+                  style={{ backgroundColor: product.palette.light }}
+                />
+                <div className="relative w-44 h-60 group-hover:-translate-y-3 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.18)]">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+
+              {/* Card Meta & Details */}
+              <div className="space-y-3 mt-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-[#07492A]/60">
+                    {product.category}
+                  </span>
+                  <span className="text-[10px] font-mono text-[#07492A]/40 font-bold">
+                    {product.id} / 06
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl font-extrabold text-[#07492A] group-hover:text-[#27B573] transition-colors leading-tight">
+                  {product.name}
+                </h3>
+
+                <p className="text-xs sm:text-sm text-[#07492A]/75 font-normal line-clamp-2 leading-relaxed">
+                  {product.shortDescription}
+                </p>
+
+                {/* Price and CTA */}
+                <div className="flex items-center justify-between pt-4 border-t border-[#07492A]/8">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#07492A]/50 block">
+                      Demo Price
+                    </span>
+                    <span className="font-display text-xl font-extrabold text-[#07492A]">
+                      ₹{defaultOpt.price}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#07492A] text-white text-xs font-semibold group-hover:bg-[#D2E023] group-hover:text-[#07492A] transition-colors">
+                    <span>Explore</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
