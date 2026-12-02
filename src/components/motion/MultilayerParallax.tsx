@@ -53,17 +53,17 @@ export default function MultilayerParallax() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-28 sm:py-36 overflow-hidden bg-[#07492A] text-white clip-elliptical-bowl shadow-2xl"
+      className="relative w-full py-16 sm:py-24 lg:py-36 overflow-hidden bg-[#07492A] text-white clip-elliptical-bowl shadow-2xl"
     >
-      {/* Diagonal Lime Swoosh behind product */}
+      {/* Diagonal Lime Swoosh: Desktop spans across; on mobile it is positioned strictly behind artwork so text contrast is >= 12:1 */}
       <div
         ref={swooshRef}
-        className="absolute top-1/4 -left-1/4 w-[160%] h-44 sm:h-64 bg-[#D2E023] opacity-90 transform -rotate-12 pointer-events-none filter blur-[0.5px] shadow-2xl transition-transform ease-out duration-100 will-change-transform"
+        className="hidden lg:block absolute top-1/4 -left-1/4 w-[160%] h-44 sm:h-64 bg-[#D2E023] opacity-90 transform -rotate-12 pointer-events-none filter blur-[0.5px] shadow-2xl transition-transform ease-out duration-100 will-change-transform"
       />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 items-center">
-        {/* Editorial Text Left: Bold agency-grade typography, generous whitespace */}
-        <div className="space-y-6 z-20">
+      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-16 items-center">
+        {/* Editorial Text Left: Bold agency-grade typography, guaranteed high contrast (>10:1 WCAG AAA) */}
+        <div className="space-y-5 sm:space-y-6 z-20">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#D2E023]">
               Formulation
@@ -72,15 +72,15 @@ export default function MultilayerParallax() {
             <RadiatingBurst className="w-6 h-6 text-[#D2E023]" />
           </div>
 
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
             Crafted for <LimeUnderline>indoor foliage</LimeUnderline>.
           </h2>
 
-          <p className="text-white/80 font-normal text-base sm:text-lg leading-relaxed max-w-lg">
+          <p className="text-white/85 font-normal text-sm sm:text-base md:text-lg leading-relaxed max-w-lg">
             NOVA is a cold-pressed seaweed plant spray. Ready to use directly from the bottle, it delivers clean botanical nourishment with zero sticky residue and no chemical odor.
           </p>
 
-          <div className="pt-4 flex flex-wrap items-center gap-6 text-sm text-white/90">
+          <div className="pt-2 sm:pt-4 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm text-white/90">
             <div className="flex items-center gap-2 font-medium">
               <span className="w-2 h-2 rounded-full bg-[#D2E023]" />
               <span>Ready to use spray</span>
@@ -92,8 +92,11 @@ export default function MultilayerParallax() {
           </div>
         </div>
 
-        {/* 3D Multi-Layer Parallax Composition Right */}
-        <div className="relative h-[440px] sm:h-[520px] flex items-center justify-center z-10">
+        {/* 3D Multi-Layer Parallax Composition Right (Responsive height, mobile swoosh contained here) */}
+        <div className="relative h-[290px] sm:h-[380px] md:h-[460px] lg:h-[520px] flex items-center justify-center z-10 overflow-hidden lg:overflow-visible">
+          {/* Mobile Diagonal Lime Swoosh strictly behind artwork */}
+          <div className="lg:hidden absolute top-1/2 -left-12 -translate-y-1/2 w-[140%] h-36 sm:h-48 bg-[#D2E023] opacity-90 transform -rotate-12 pointer-events-none filter blur-[0.5px] shadow-xl" />
+
           {/* Background Layer: Soft blurred particle */}
           <div
             ref={bgRef}

@@ -32,25 +32,25 @@ export default function Header({ onSelectCategory, onSelectUniverse }: HeaderPro
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const categories: ProductCategory[] = ["Sprays", "Fertilisers", "Soil and Compost", "Care Kits"];
+  const categories: ProductCategory[] = ["Soil", "Pesticide", "Fertilizer", "Gardening Decor"];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[100] w-full transition-all duration-300 animate-in fade-in duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-[100] w-full transition-all duration-300 ${
         scrolled
-          ? "bg-white/25 backdrop-blur-md border-b border-[#07492A]/10 py-3.5 sm:py-4 shadow-sm"
-          : "bg-[#FFF4F1] border-b border-[#07492A]/8 py-5 sm:py-6 md:py-7"
+          ? "bg-[#FFF4F1]/95 backdrop-blur-md border-b border-[#07492A]/10 py-2.5 sm:py-3 md:py-4 shadow-sm"
+          : "bg-[#FFF4F1] border-b border-[#07492A]/8 py-3.5 sm:py-4 md:py-6 lg:py-7"
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between relative">
+      <div className="max-w-[1440px] mx-auto px-3.5 sm:px-6 lg:px-10 flex items-center justify-between relative">
         {/* Left: Mobile Menu Trigger & Desktop Category Links */}
-        <div className="flex items-center gap-5 sm:gap-6 z-10">
+        <div className="flex items-center gap-3 sm:gap-6 z-10 flex-shrink-0">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 -ml-2 rounded-full text-[#07492A] hover:bg-[#07492A]/5 md:hidden transition-colors"
+            className="p-2 -ml-1 sm:-ml-2 rounded-full text-[#07492A] hover:bg-[#07492A]/5 md:hidden transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center"
             aria-label="Toggle Navigation Menu"
           >
-            {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
 
           {/* Desktop Categories — Enlarged, bold, and high-presence typography */}
@@ -71,57 +71,73 @@ export default function Header({ onSelectCategory, onSelectUniverse }: HeaderPro
           </nav>
         </div>
 
-        {/* Center: EXACT MATHEMATICAL MIDDLE LOGO — Prominent, large original brand mark */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto z-20">
+        {/* Center: EXACT MATHEMATICAL MIDDLE LOGO — Scaled proportionally on mobile to prevent any collision */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-auto z-20 max-w-[140px] sm:max-w-[200px] md:max-w-none">
           <Link
             href="/"
-            className="flex items-center justify-center group transition-transform hover:scale-[1.03]"
+            className="flex items-center justify-center group transition-transform hover:scale-[1.02]"
             aria-label="Lushio — Elevated Plant Care Home"
           >
-            <Image
-              src="/images/brand/lushio_logo_dark.png"
-              alt="Lushio — Elevated Plant Care"
-              width={260}
-              height={118}
-              priority
-              className={`w-auto object-contain transition-all duration-300 group-hover:opacity-90 ${
-                scrolled
-                  ? "h-11 sm:h-12 md:h-13"
-                  : "h-13 sm:h-16 md:h-18 lg:h-20"
-              }`}
-            />
+            {/* Mobile: Compact wordmark (no blurry tiny tagline) */}
+            <div className="block sm:hidden">
+              <Image
+                src="/images/brand/lushio_wordmark_dark.png"
+                alt="Lushio"
+                width={180}
+                height={70}
+                priority
+                className={`w-auto object-contain transition-all duration-300 group-hover:opacity-90 ${
+                  scrolled ? "h-6" : "h-7"
+                }`}
+              />
+            </div>
+            {/* Tablet & Desktop: Full brand logo with tagline */}
+            <div className="hidden sm:block">
+              <Image
+                src="/images/brand/lushio_logo_dark.png"
+                alt="Lushio — Elevated Plant Care"
+                width={260}
+                height={118}
+                priority
+                className={`w-auto object-contain transition-all duration-300 group-hover:opacity-90 ${
+                  scrolled
+                    ? "h-10 md:h-12 lg:h-13"
+                    : "h-12 md:h-16 lg:h-20"
+                }`}
+              />
+            </div>
           </Link>
         </div>
 
-        {/* Right: Search, Account & Shopping Bag with larger icons and controls */}
-        <div className="flex items-center justify-end gap-3 sm:gap-5 z-10">
+        {/* Right: Search, Account & Shopping Bag with responsive icon sizing */}
+        <div className="flex items-center justify-end gap-1.5 sm:gap-3 md:gap-5 z-10 flex-shrink-0">
           <button
             onClick={() => setSearchOpen(!searchOpen)}
-            className="p-2.5 sm:p-3 rounded-full text-[#07492A] hover:bg-[#07492A]/8 transition-colors"
+            className="p-2 sm:p-2.5 md:p-3 rounded-full text-[#07492A] hover:bg-[#07492A]/8 transition-colors min-w-[38px] min-h-[38px] flex items-center justify-center"
             aria-label="Search products"
           >
-            <Search className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
+            <Search className="w-5 h-5 sm:w-5.5 sm:h-5.5 md:w-6 md:h-6" />
           </button>
 
           <button
             onClick={() => {
               alert("Account portal: Guest Demo Profile active. All features unlocked for demonstration.");
             }}
-            className="hidden sm:flex p-2.5 sm:p-3 rounded-full text-[#07492A] hover:bg-[#07492A]/8 transition-colors"
+            className="hidden sm:flex p-2 sm:p-2.5 md:p-3 rounded-full text-[#07492A] hover:bg-[#07492A]/8 transition-colors min-w-[38px] min-h-[38px] items-center justify-center"
             aria-label="User Account"
           >
-            <User className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
+            <User className="w-5 h-5 sm:w-5.5 sm:h-5.5 md:w-6 md:h-6" />
           </button>
 
           {/* Bag button with live item counter */}
           <button
             onClick={toggleCart}
-            className="relative flex items-center justify-center p-3 sm:p-3.5 rounded-full bg-[#07492A] text-white hover:bg-[#042B18] transition-all shadow-md active:scale-95"
+            className="relative flex items-center justify-center p-2.5 sm:p-3 md:p-3.5 rounded-full bg-[#07492A] text-white hover:bg-[#042B18] transition-all shadow-md active:scale-95 min-w-[40px] min-h-[40px]"
             aria-label={`Shopping Bag (${totalItemsCount} items)`}
           >
-            <ShoppingBag className="w-5.5 h-5.5 sm:w-6 sm:h-6 text-white" />
+            <ShoppingBag className="w-5 h-5 sm:w-5.5 sm:h-5.5 md:w-6 md:h-6 text-white" />
             {totalItemsCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center min-w-5.5 h-5.5 px-1.5 rounded-full bg-[#D2E023] text-[#07492A] text-xs font-black shadow-md animate-pulse-subtle">
+              <span className="absolute -top-1 -right-1 flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-[#D2E023] text-[#07492A] text-[11px] font-black shadow-md animate-pulse-subtle">
                 {totalItemsCount}
               </span>
             )}

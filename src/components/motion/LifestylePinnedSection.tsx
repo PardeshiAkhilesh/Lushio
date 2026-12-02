@@ -56,10 +56,10 @@ export default function LifestylePinnedSection() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-[#07492A]/40 to-[#07492A] pointer-events-none" />
       </div>
 
-      {/* Editorial Headline Scrolling Over the Pinned Photo (Pure typography, deep green background) */}
-      <div className="relative z-20 max-w-4xl mx-auto px-6 -mt-[65vh] space-y-48 pb-36">
+      {/* Editorial Headline Scrolling Over the Pinned Photo (High contrast guaranteed on all screens) */}
+      <div className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 -mt-[65vh] space-y-28 sm:space-y-48 pb-28 sm:pb-36">
         {/* Story Block 1 */}
-        <div className="space-y-4 text-white drop-shadow-xl bg-[#07492A]/60 backdrop-blur-md p-8 sm:p-12 rounded-[32px] border border-white/10">
+        <div className="space-y-4 text-white drop-shadow-xl bg-[#07492A]/90 sm:bg-[#07492A]/80 backdrop-blur-md p-6 sm:p-12 rounded-[24px] sm:rounded-[32px] border border-white/15 shadow-2xl">
           <div className="flex items-center gap-2">
             <RadiatingBurst className="w-6 h-6 text-[#D2E023]" />
             <span className="text-xs font-bold uppercase tracking-widest text-[#D2E023]">
@@ -67,23 +67,23 @@ export default function LifestylePinnedSection() {
             </span>
             <SquiggleAccent className="w-6 h-6 text-[#D2E023]" />
           </div>
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+          <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-white [text-wrap:balance]">
             Living architecture for the <LimeUnderline>spaces we love</LimeUnderline>.
           </h2>
-          <p className="text-white/90 font-normal text-base sm:text-xl leading-relaxed max-w-2xl">
+          <p className="text-white/90 font-normal text-sm sm:text-lg md:text-xl leading-relaxed max-w-2xl">
             Houseplants are living design. Feeding them should be deliberate and quiet — from tactile amber glass to cold-pressed seaweed extracts with zero chemical odor.
           </p>
         </div>
 
         {/* Story Block 2 */}
-        <div className="space-y-4 text-white drop-shadow-xl bg-[#07492A]/60 backdrop-blur-md p-8 sm:p-12 rounded-[32px] border border-white/10">
+        <div className="space-y-4 text-white drop-shadow-xl bg-[#07492A]/90 sm:bg-[#07492A]/80 backdrop-blur-md p-6 sm:p-12 rounded-[24px] sm:rounded-[32px] border border-white/15 shadow-2xl">
           <span className="text-xs font-bold uppercase tracking-widest text-[#D2E023]">
             Honest Formulas
           </span>
-          <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+          <h3 className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1] text-white [text-wrap:balance]">
             Clean plant care. Zero false claims.
           </h3>
-          <p className="text-white/90 font-normal text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p className="text-white/90 font-normal text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl">
             Every bottle is ready to use. Formulated for container houseplants, aroids, and tropical foliage.
           </p>
         </div>

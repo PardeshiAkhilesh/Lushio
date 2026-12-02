@@ -318,7 +318,7 @@ export default function HeroUniverse({
   };
 
   return (
-    <section className="relative w-full h-[calc(100svh-5rem)] min-h-[580px] p-3 sm:p-5 md:p-6 bg-[#FFF4F1] flex flex-col justify-between select-none">
+    <section className="relative w-full h-[calc(100dvh-4.5rem)] min-h-[460px] max-h-[820px] sm:h-[calc(100svh-5rem)] sm:min-h-[640px] sm:max-h-[960px] p-2 sm:p-5 md:p-6 bg-[#FFF4F1] flex flex-col justify-between select-none">
       {/* Outer Framed Rounded Panel with margin */}
       <div
         ref={heroCardRef}
@@ -327,7 +327,7 @@ export default function HeroUniverse({
         onMouseUp={(e) => handleDragEnd(e.clientX)}
         onTouchStart={(e) => handleDragStart(e.touches[0].clientX)}
         onTouchEnd={(e) => handleDragEnd(e.changedTouches[0].clientX)}
-        className="relative w-full h-full rounded-[24px] sm:rounded-[36px] md:rounded-[44px] overflow-hidden flex flex-col justify-between shadow-floating cursor-grab active:cursor-grabbing border border-black/5"
+        className="relative w-full h-full rounded-[22px] sm:rounded-[36px] md:rounded-[44px] overflow-hidden flex flex-col justify-between shadow-floating cursor-grab active:cursor-grabbing border border-black/5"
       >
         {/* Background Layer 1: Base Universe Gradient */}
         <div
@@ -344,7 +344,7 @@ export default function HeroUniverse({
 
         {/* Background Layer 3: Radiant Ambient Light Aura Behind Bottle */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[580px] h-[580px] rounded-full blur-[90px] pointer-events-none opacity-45 transition-colors duration-500 z-2"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[580px] h-[300px] sm:h-[580px] rounded-full blur-[70px] sm:blur-[90px] pointer-events-none opacity-45 transition-colors duration-500 z-2"
           style={{ backgroundColor: currentUniverse.palette.mid }}
         />
 
@@ -352,7 +352,7 @@ export default function HeroUniverse({
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-10">
           <div
             ref={oversizedTextRef}
-            className="font-display font-black text-[22vw] sm:text-[20vw] md:text-[18vw] leading-none tracking-tighter text-white select-none whitespace-nowrap will-change-transform opacity-40 drop-shadow-sm"
+            className="font-display font-black text-[22vw] sm:text-[20vw] md:text-[18vw] leading-none tracking-tighter text-white select-none whitespace-nowrap will-change-transform opacity-35 sm:opacity-40 drop-shadow-sm"
           >
             {currentUniverse.name}
           </div>
@@ -383,7 +383,7 @@ export default function HeroUniverse({
                     alt={ing.name}
                     width={130}
                     height={130}
-                    className="object-contain filter drop-shadow-md"
+                    className="object-contain filter drop-shadow-md max-w-[70px] sm:max-w-[130px] max-h-[70px] sm:max-h-[130px]"
                   />
                 </div>
               </div>
@@ -391,18 +391,18 @@ export default function HeroUniverse({
           })}
         </div>
 
-        {/* 3. CENTER PRODUCT BOTTLE: ~75% of panel height, centered, overlapping word */}
-        <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+        {/* 3. CENTER PRODUCT BOTTLE: Sits in top-middle on phones so it NEVER overlaps description */}
+        <div className="absolute inset-x-0 top-12 sm:top-0 bottom-36 sm:bottom-0 flex items-center justify-center z-20 pointer-events-none">
           <div
             ref={productBottleRef}
-            className="relative w-full max-w-[340px] sm:max-w-[460px] md:max-w-[540px] h-[72%] sm:h-[75%] md:h-[78%] flex items-center justify-center will-change-transform select-none"
+            className="relative w-full max-w-[220px] sm:max-w-[420px] md:max-w-[540px] h-[78%] sm:h-[68%] md:h-[78%] flex items-center justify-center will-change-transform select-none"
             style={{
               perspective: "1200px",
               transformStyle: "preserve-3d",
             }}
           >
             {/* Soft Contact Floor Shadow */}
-            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-48 sm:w-68 h-7 bg-black/45 blur-xl rounded-full pointer-events-none" />
+            <div className="absolute -bottom-3 sm:-bottom-6 left-1/2 -translate-x-1/2 w-32 sm:w-68 h-4 sm:h-7 bg-black/45 blur-xl rounded-full pointer-events-none" />
 
             <div className="animate-float-gentle relative w-full h-full flex items-center justify-center">
               <Image
@@ -410,11 +410,11 @@ export default function HeroUniverse({
                 alt={`${currentUniverse.name} bottle`}
                 fill
                 priority
-                className="object-contain filter drop-shadow-[0_28px_45px_rgba(0,0,0,0.4)] pointer-events-auto"
-                sizes="(max-width: 768px) 340px, 540px"
+                className="object-contain filter drop-shadow-[0_16px_30px_rgba(0,0,0,0.4)] sm:drop-shadow-[0_28px_45px_rgba(0,0,0,0.4)] pointer-events-auto"
+                sizes="(max-width: 640px) 220px, (max-width: 768px) 420px, 540px"
               />
               {!currentUniverse.isSuppliedBottle && (
-                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-black/60 text-[9px] font-semibold tracking-wider uppercase text-white/80 whitespace-nowrap border border-white/10">
+                <div className="absolute -bottom-2 sm:-bottom-3 left-1/2 -translate-x-1/2 px-2.5 sm:px-3 py-0.5 rounded-full bg-black/60 text-[8px] sm:text-[9px] font-semibold tracking-wider uppercase text-white/80 whitespace-nowrap border border-white/10">
                   Concept Packaging
                 </div>
               )}
@@ -422,37 +422,37 @@ export default function HeroUniverse({
           </div>
         </div>
 
-        {/* --- TOP UI: Minimal Category Eyebrow & Universe Counter --- */}
-        <div className="relative z-30 flex items-center justify-between p-5 sm:p-7 md:p-8 pointer-events-auto">
+        {/* --- TOP UI: Minimal Category Eyebrow & Universe Counter (Compact on Mobile, No 3-line wrap) --- */}
+        <div className="relative z-30 flex items-center justify-between p-3 sm:p-6 md:p-8 pointer-events-auto gap-2">
           {/* Category Chip */}
-          <div className="flex items-center gap-2.5 bg-black/25 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-            <span className="w-2 h-2 rounded-full bg-[#D2E023]" />
-            <span className="text-[11px] sm:text-xs font-bold tracking-widest uppercase text-white">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 bg-black/35 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 rounded-full border border-white/15 max-w-[65%] sm:max-w-none">
+            <span className="w-2 h-2 rounded-full bg-[#D2E023] flex-shrink-0" />
+            <span className="text-[10px] sm:text-xs font-bold tracking-widest uppercase text-white whitespace-nowrap">
               {currentUniverse.category}
             </span>
-            <span className="text-white/40 text-xs">•</span>
-            <span className="text-[11px] sm:text-xs font-semibold tracking-wide text-white/80">
+            <span className="hidden sm:inline text-white/40 text-xs">•</span>
+            <span className="hidden sm:inline text-xs font-semibold tracking-wide text-white/80 whitespace-nowrap">
               {currentUniverse.editorialTitle}
             </span>
           </div>
 
           {/* 01 / 06 Universe Counter with dot indicators */}
-          <div className="flex items-center gap-3 bg-black/25 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-            <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2 sm:gap-3 bg-black/35 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 rounded-full border border-white/15 flex-shrink-0">
+            <div className="hidden xs:flex items-center gap-1 sm:gap-1.5">
               {PRODUCT_UNIVERSES.map((u, i) => (
                 <button
                   key={u.id}
                   onClick={() => goToUniverse(i, i > activeUniverseIndex ? "next" : "prev")}
                   className={`transition-all rounded-full ${
                     i === activeUniverseIndex
-                      ? "w-4 h-1.5 bg-[#D2E023]"
+                      ? "w-3 sm:w-4 h-1.5 bg-[#D2E023]"
                       : "w-1.5 h-1.5 bg-white/40 hover:bg-white"
                   }`}
                   aria-label={`Go to ${u.name}`}
                 />
               ))}
             </div>
-            <div className="font-mono text-xs tracking-wider text-white pl-2 border-l border-white/20">
+            <div className="font-mono text-xs tracking-wider text-white pl-1.5 xs:pl-2 xs:border-l xs:border-white/20">
               <span className="font-bold text-[#D2E023]">{currentUniverse.id}</span>
               <span className="text-white/40">/</span>
               <span className="text-white/70">06</span>
@@ -460,70 +460,73 @@ export default function HeroUniverse({
           </div>
         </div>
 
-        {/* --- LEFT EDITORIAL BLOCK: One single elegant headline, generous whitespace --- */}
-        <div
-          ref={editorialCardRef}
-          className="relative z-30 px-5 sm:px-8 md:px-10 pointer-events-none max-w-md"
-        >
-          <p className="text-sm sm:text-base md:text-lg text-white/95 font-medium leading-relaxed drop-shadow-md">
-            {currentUniverse.editorialHeadline || currentUniverse.shortDescription}
-          </p>
-        </div>
-
-        {/* --- BOTTOM CONTROLS: CTA, Mode Switcher & Arrows --- */}
-        <div className="relative z-30 p-5 sm:p-7 md:p-8 flex items-center justify-between pointer-events-auto">
-          {/* Bottom Left: Lime CTA Pill with Demo Price */}
-          <button
-            onClick={() => setIsSlidePanelOpen(true)}
-            className="flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#D2E023] hover:bg-white text-[#07492A] text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300 shadow-xl active:scale-95 group"
+        {/* --- LOWER CONTAINER: Editorial Description + Bottom Controls Stacked below bottle on mobile --- */}
+        <div className="relative z-30 flex flex-col gap-2 sm:gap-3 p-3 sm:p-6 md:p-8 mt-auto pointer-events-auto">
+          {/* Editorial Headline: Sits cleanly between bottle and buttons on mobile, left on desktop */}
+          <div
+            ref={editorialCardRef}
+            className="w-full md:max-w-md pointer-events-none"
           >
-            <span>Shop {currentUniverse.name}</span>
-            <span className="text-[#07492A]/60 font-semibold">• ₹{activeOption.price}</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+            <p className="text-xs sm:text-base md:text-lg text-white/95 font-medium leading-snug drop-shadow-md text-center md:text-left bg-black/35 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none px-3 py-1.5 sm:px-4 sm:py-2 md:p-0 rounded-xl md:rounded-none border border-white/15 md:border-0 inline-block md:block max-w-sm sm:max-w-md mx-auto md:mx-0">
+              {currentUniverse.editorialHeadline || currentUniverse.shortDescription}
+            </p>
+          </div>
 
-          {/* Bottom Right: Foliage/Bloom Switcher & Arrows */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            {/* Foliage / Bloom Capsule Switcher */}
-            <div className="flex items-center p-1 rounded-full bg-black/40 border border-white/15">
-              <button
-                onClick={() => toggleUniverseMode("foliage")}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
-                  !isBloomUniverse
-                    ? "bg-[#D2E023] text-[#07492A] shadow-md font-bold"
-                    : "text-white/70 hover:text-white"
-                }`}
-              >
-                Foliage
-              </button>
-              <button
-                onClick={() => toggleUniverseMode("bloom")}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 ${
-                  isBloomUniverse
-                    ? "bg-[#D2E023] text-[#07492A] shadow-md font-bold"
-                    : "text-white/70 hover:text-white"
-                }`}
-              >
-                Bloom
-              </button>
-            </div>
+          {/* Bottom Controls: CTA, Mode Switcher & Arrows */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-4 w-full">
+            {/* Bottom Left: Lime CTA Pill with Demo Price — Guaranteed Single Line */}
+            <button
+              onClick={() => setIsSlidePanelOpen(true)}
+              className="flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-8 py-2.5 sm:py-3.5 md:py-4 rounded-full bg-[#D2E023] hover:bg-white text-[#07492A] text-xs sm:text-sm font-black uppercase tracking-wider transition-all duration-300 shadow-xl active:scale-95 group whitespace-nowrap w-full sm:w-auto"
+            >
+              <span>Shop {currentUniverse.name}</span>
+              <span className="text-[#07492A]/60 font-semibold">• ₹{activeOption.price}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0" />
+            </button>
 
-            {/* Prev / Next Arrows */}
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={handlePrev}
-                aria-label="Previous universe"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-white/25 text-white flex items-center justify-center border border-white/15 transition-all active:scale-95 shadow-md"
-              >
-                <ChevronLeft className="w-5 h-5" />
-              </button>
-              <button
-                onClick={handleNext}
-                aria-label="Next universe"
-                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-white/25 text-white flex items-center justify-center border border-white/15 transition-all active:scale-95 shadow-md"
-              >
-                <ChevronRight className="w-5 h-5" />
-              </button>
+            {/* Bottom Right: Foliage/Bloom Switcher & Arrows */}
+            <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-4">
+              {/* Foliage / Bloom Capsule Switcher */}
+              <div className="flex items-center p-0.5 sm:p-1 rounded-full bg-black/40 border border-white/15">
+                <button
+                  onClick={() => toggleUniverseMode("foliage")}
+                  className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider transition-all duration-300 ${
+                    !isBloomUniverse
+                      ? "bg-[#D2E023] text-[#07492A] shadow-md font-bold"
+                      : "text-white/70 hover:text-white"
+                  }`}
+                >
+                  Foliage
+                </button>
+                <button
+                  onClick={() => toggleUniverseMode("bloom")}
+                  className={`px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider transition-all duration-300 ${
+                    isBloomUniverse
+                      ? "bg-[#D2E023] text-[#07492A] shadow-md font-bold"
+                      : "text-white/70 hover:text-white"
+                  }`}
+                >
+                  Bloom
+                </button>
+              </div>
+
+              {/* Prev / Next Arrows */}
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={handlePrev}
+                  aria-label="Previous universe"
+                  className="w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full bg-black/35 hover:bg-white/25 text-white flex items-center justify-center border border-white/15 transition-all active:scale-95 shadow-md flex-shrink-0"
+                >
+                  <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+                </button>
+                <button
+                  onClick={handleNext}
+                  aria-label="Next universe"
+                  className="w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full bg-black/35 hover:bg-white/25 text-white flex items-center justify-center border border-white/15 transition-all active:scale-95 shadow-md flex-shrink-0"
+                >
+                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -539,7 +542,7 @@ export default function HeroUniverse({
 
             {/* Slide-Up Panel Content */}
             <div
-              className="relative w-full max-w-xl bg-[#FFF4F1] text-[#07492A] rounded-t-[32px] sm:rounded-t-[40px] p-6 sm:p-8 shadow-2xl z-10 transition-transform animate-in slide-in-from-bottom duration-300"
+              className="relative w-full max-w-xl max-h-[85vh] overflow-y-auto bg-[#FFF4F1] text-[#07492A] rounded-t-[28px] sm:rounded-t-[40px] p-5 sm:p-8 shadow-2xl z-10 transition-transform animate-in slide-in-from-bottom duration-300"
             >
               {/* Header: Name & Close button */}
               <div className="flex items-start justify-between mb-4">

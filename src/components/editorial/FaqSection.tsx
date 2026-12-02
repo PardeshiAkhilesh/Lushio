@@ -66,12 +66,12 @@ export default function FaqSection() {
               <div className="bg-white rounded-[24px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border-0">
                 <button
                   onClick={() => toggleFaq(i)}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-[#07492A] hover:text-[#27B573] transition-colors"
+                  className="w-full p-4.5 sm:p-6 min-h-[52px] text-left flex items-center justify-between gap-3 sm:gap-4 font-display font-bold text-sm sm:text-lg text-[#07492A] hover:text-[#27B573] transition-colors"
                   aria-expanded={isOpen}
                 >
-                  <span>{faq.q}</span>
+                  <span className="[text-wrap:balance]">{faq.q}</span>
                   <span
-                    className={`w-9 h-9 rounded-full bg-[#FFF4F1] flex items-center justify-center text-[#07492A] flex-shrink-0 transition-transform duration-300 ${
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FFF4F1] flex items-center justify-center text-[#07492A] flex-shrink-0 transition-transform duration-300 ${
                       isOpen ? "rotate-45 bg-[#D2E023]" : ""
                     }`}
                   >
@@ -85,7 +85,7 @@ export default function FaqSection() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-6 pb-6 pt-1 text-sm text-[#07492A]/75 font-normal leading-relaxed border-t border-[#07492A]/6">
+                    <div className="px-4.5 sm:px-6 pb-5 sm:pb-6 pt-1 text-xs sm:text-sm text-[#07492A]/75 font-normal leading-relaxed border-t border-[#07492A]/6">
                       {faq.a}
                     </div>
                   </div>
