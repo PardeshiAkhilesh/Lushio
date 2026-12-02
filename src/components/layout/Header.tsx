@@ -32,7 +32,7 @@ export default function Header({ onSelectCategory, onSelectUniverse }: HeaderPro
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const categories: ProductCategory[] = ["Sprays", "Fertilisers", "Soil and Compost", "Care Kits"];
+  const categories: ProductCategory[] = ["Soil", "Pesticide", "Fertilizer", "Gardening Decor"];
 
   return (
     <header

@@ -1,4 +1,12 @@
-export type ProductCategory = "Sprays" | "Fertilisers" | "Soil and Compost" | "Care Kits";
+export type ProductCategory =
+  | "Sprays"
+  | "Fertilisers"
+  | "Soil and Compost"
+  | "Care Kits"
+  | "Soil"
+  | "Pesticide"
+  | "Fertilizer"
+  | "Gardening Decor";
 
 export interface UniversePalette {
   dark: string;
@@ -70,4 +78,52 @@ export interface ProductUniverse {
     netQty: string;
   };
   ingredients: IngredientLayer[];
+}
+
+export interface ProductOffer {
+  title: string;
+  code?: string;
+  note?: string;
+}
+
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
+
+export interface ProductFaq {
+  q: string;
+  a: string;
+}
+
+export interface ProductReview {
+  id: string;
+  author: string;
+  date: string;
+  rating: number;
+  title: string;
+  comment: string;
+  verified: boolean;
+}
+
+export interface CatalogProduct {
+  id: string;
+  slug: string;
+  name: string;
+  category: ProductCategory;
+  badge?: string;
+  rating: number;
+  reviewsCount: number;
+  price: number;
+  originalPrice: number;
+  image: string;
+  gallery: string[];
+  shortDescription: string;
+  aboutBullets: string[];
+  offers: ProductOffer[];
+  specifications: ProductSpec[];
+  faqs: ProductFaq[];
+  reviews: ProductReview[];
+  options: ProductOption[];
+  universeIndex?: number;
 }

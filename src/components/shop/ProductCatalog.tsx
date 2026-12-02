@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { PRODUCT_UNIVERSES } from "@/config/products";
-import { ProductCategory, ProductUniverse } from "@/types/product";
+import { CATALOG_PRODUCTS } from "@/config/catalogProducts";
+import { ProductCategory } from "@/types/product";
 import { LimeUnderline, SquiggleAccent, DirectionalSwoopArrow, RadiatingBurst } from "../motion/HandDrawnAccents";
 
 interface ProductCatalogProps {
@@ -22,6 +23,10 @@ export default function ProductCatalog({
   const tabsRef = useRef<HTMLDivElement>(null);
   const categories: (ProductCategory | "All")[] = [
     "All",
+    "Soil",
+    "Pesticide",
+    "Fertilizer",
+    "Gardening Decor",
     "Sprays",
     "Fertilisers",
     "Soil and Compost",
@@ -30,8 +35,8 @@ export default function ProductCatalog({
 
   const filteredProducts =
     activeCategory === "All"
-      ? PRODUCT_UNIVERSES
-      : PRODUCT_UNIVERSES.filter((p) => p.category === activeCategory);
+      ? CATALOG_PRODUCTS
+      : CATALOG_PRODUCTS.filter((p) => p.category === activeCategory);
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (carouselRef.current) {
@@ -39,11 +44,6 @@ export default function ProductCatalog({
       const offset = direction === "left" ? -cardWidth : cardWidth;
       carouselRef.current.scrollBy({ left: offset, behavior: "smooth" });
     }
-  };
-
-  const handleCardClick = (product: ProductUniverse) => {
-    onSelectUniverse(product.index);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleSelectTab = (cat: ProductCategory | "All", e: React.MouseEvent<HTMLButtonElement>) => {
@@ -131,27 +131,34 @@ export default function ProductCatalog({
         style={{ scrollbarWidth: "none" }}
       >
         {filteredProducts.map((product) => {
-          const defaultOpt = product.options[0];
           return (
-            <div
+            <Link
               key={product.id}
-              onClick={() => handleCardClick(product)}
+              href={`/products/${product.slug}`}
               className="flex-shrink-0 w-[82vw] max-w-[340px] sm:w-[360px] bg-white rounded-[32px] p-6 sm:p-7 shadow-elevated hover:shadow-floating transition-all duration-500 flex flex-col justify-between group cursor-pointer snap-start relative border-0"
             >
-              {/* Product cutout overlapping top edge */}
+              {/* Product visual overlapping top edge */}
               <div className="relative w-full h-64 -mt-20 flex items-center justify-center pointer-events-none">
-                <div
-                  className="absolute w-48 h-48 rounded-full opacity-40 group-hover:scale-110 transition-transform duration-700 blur-sm"
-                  style={{ backgroundColor: product.palette.light }}
-                />
-                <div className="relative w-44 h-60 group-hover:-translate-y-3 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.18)]">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    className="object-contain"
-                  />
-                </div>
+                <div className="absolute w-48 h-48 rounded-full opacity-40 group-hover:scale-110 transition-transform duration-700 blur-sm bg-[#D2E023]/30" />
+                {product.universeIndex !== undefined ? (
+                  <div className="relative w-44 h-60 group-hover:-translate-y-3 transition-transform duration-500 filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.18)]">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative w-56 h-56 rounded-[24px] overflow-hidden shadow-lg group-hover:-translate-y-2 transition-transform duration-500 bg-white border border-[#07492A]/5">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Card Meta & Details */}
@@ -160,12 +167,12 @@ export default function ProductCatalog({
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#07492A]/60">
                     {product.category}
                   </span>
-                  <span className="text-[10px] font-mono text-[#07492A]/40 font-bold">
-                    {product.id} / 06
+                  <span className="text-[10px] font-mono text-[#07492A]/60 font-bold">
+                    ★ {product.rating.toFixed(1)}
                   </span>
                 </div>
 
-                <h3 className="font-display text-2xl font-extrabold text-[#07492A] group-hover:text-[#27B573] transition-colors leading-tight">
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#07492A] group-hover:text-[#27B573] transition-colors leading-tight line-clamp-2">
                   {product.name}
                 </h3>
 
@@ -177,20 +184,25 @@ export default function ProductCatalog({
                 <div className="flex items-center justify-between pt-4 border-t border-[#07492A]/8">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-widest text-[#07492A]/50 block">
-                      Demo Price
+                      Price
                     </span>
-                    <span className="font-display text-xl font-extrabold text-[#07492A]">
-                      ₹{defaultOpt.price}
-                    </span>
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-display text-xl font-extrabold text-[#07492A]">
+                        ₹{product.price}
+                      </span>
+                      <span className="text-xs text-[#07492A]/40 line-through">
+                        ₹{product.originalPrice}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#07492A] text-white text-xs font-semibold group-hover:bg-[#D2E023] group-hover:text-[#07492A] transition-colors">
-                    <span>Explore</span>
+                    <span>View Details</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </div>
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
