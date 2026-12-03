@@ -78,15 +78,49 @@ export default function Footer() {
               Elevated botanical nourishment designed for indoor living. Cold-pressed seaweed formulas and clean organic plant care.
             </p>
 
-            <div className="pt-2 text-xs text-white/50 space-y-1.5">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#27B573] flex-shrink-0" />
-                <span>Pune, Maharashtra, India</span>
+            <div className="pt-2 text-xs text-white/75 space-y-2 max-w-sm">
+              <div className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-[#D2E023] flex-shrink-0 mt-0.5" />
+                <span>HW7W+7JP, Lane Number 13, Tulaja Bhawani Nagar, Kharadi, Pune, Maharashtra 411014</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#27B573] flex-shrink-0" />
-                <span>hello@lushio.in (Concept Store)</span>
+                <Phone className="w-3.5 h-3.5 text-[#D2E023] flex-shrink-0" />
+                <a href="tel:+919607102752" className="hover:text-[#D2E023] transition-colors">
+                  +91 9607102752
+                </a>
               </div>
+              <div className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-[#D2E023] flex-shrink-0" />
+                <a href="mailto:supportlushio@gmail.com" className="hover:text-[#D2E023] transition-colors">
+                  supportlushio@gmail.com
+                </a>
+              </div>
+            </div>
+
+            {/* Social Media Handles */}
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href="https://www.facebook.com/share/1FL3LhtTwq/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Lushio on Facebook"
+                className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#D2E023] hover:text-[#07492A] transition-all"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.instagram.com/lushio18?fqnt=MWF5aW16MHBsNTR3aw%3D%3D&utm_source=qr"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Lushio on Instagram"
+                className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#D2E023] hover:text-[#07492A] transition-all"
+              >
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm9.25 1.45a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" />
+                </svg>
+              </a>
             </div>
           </div>
 
@@ -118,15 +152,31 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Legal & Demo Notice (Spans 2 cols on mobile) */}
+          {/* Col 3: Our Story & Philosophy Pages */}
           <div className="col-span-2 sm:col-span-1 space-y-3">
             <h4 className="font-display text-xs font-bold uppercase tracking-widest text-[#D2E023]">
-              Transparency
+              Our Story
             </h4>
-            <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-white/60 space-y-1">
+            <ul className="space-y-2 text-xs text-white/80 font-normal">
+              <li>
+                <Link href="/about" className="hover:text-[#D2E023] transition-colors py-0.5 inline-block">
+                  About Lushio
+                </Link>
+              </li>
+              <li>
+                <Link href="/vision" className="hover:text-[#D2E023] transition-colors py-0.5 inline-block">
+                  Our Vision &amp; Mission
+                </Link>
+              </li>
+              <li>
+                <Link href="/philosophy" className="hover:text-[#D2E023] transition-colors py-0.5 inline-block">
+                  Our Philosophy
+                </Link>
+              </li>
+            </ul>
+            <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-white/60 space-y-0.5 mt-3">
               <p className="font-bold text-[#D2E023]">Concept Portfolio</p>
-              <p>Demo prices only. No financial transactions processed.</p>
-              <p>Only verified label copy from NOVA 250ml.</p>
+              <p>Demo prices only. No real transactions.</p>
             </div>
           </div>
         </div>
